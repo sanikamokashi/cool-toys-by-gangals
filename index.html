@@ -3,6 +3,33 @@
   <head>
     <!-- The title shows up on the browser tab -->
     <title>Cool toys by Gangals</title>
+
+    <!-- <style> is where we say how things LOOK -->
+    <style>
+      /* Put the boxes side by side, and wrap to a new row if there's no room */
+      .toy-boxes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      /* Each toy box gets a simple border */
+      .toy-box {
+        border: 2px solid black;
+        padding: 12px;
+        width: 220px;
+      }
+
+      /* The placeholder where the photo will go later */
+      .picture {
+        border: 2px dashed black;
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+    </style>
   </head>
   <body>
     <!-- Everything inside <body> shows up on the page -->
@@ -14,6 +41,32 @@
       <li>gravity maze</li>
       <li>Train of thought</li>
     </ol>
-    <p>These are toys I want to sell</p>     
+    <p>These are toys I want to sell</p>
+
+    <!-- The toy boxes. Each box has a name on top and a picture you can click. -->
+    <div class="toy-boxes">
+
+      <div class="toy-box">
+        <h3>hotwheels</h3>
+        <a href="hotwheels.html">
+          <div class="picture">Picture of hotwheels goes here</div>
+        </a>
+      </div>
+
+      <div class="toy-box">
+        <h3>gravity maze</h3>
+        <a href="gravity-maze.html">
+          <div class="picture">Picture of gravity maze goes here</div>
+        </a>
+      </div>
+
+      <div class="toy-box">
+        <h3>train of thought</h3>
+        <a href="train-of-thought.html">
+          <div class="picture">Picture of train of thought goes here</div>
+        </a>
+      </div>
+
+    </div>
   </body>
 </html>
