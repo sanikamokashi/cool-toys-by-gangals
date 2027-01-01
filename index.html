@@ -3,70 +3,72 @@
   <head>
     <!-- The title shows up on the browser tab -->
     <title>Cool toys by Gangals</title>
-
-    <!-- <style> is where we say how things LOOK -->
-    <style>
-      /* Put the boxes side by side, and wrap to a new row if there's no room */
-      .toy-boxes {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-
-      /* Each toy box gets a simple border */
-      .toy-box {
-        border: 2px solid black;
-        padding: 12px;
-        width: 220px;
-      }
-
-      /* The placeholder where the photo will go later */
-      .picture {
-        border: 2px dashed black;
-        height: 160px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-      }
-    </style>
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- How the page LOOKS lives in style.css, shared by every page -->
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <!-- Everything inside <body> shows up on the page -->
     <h1>Cool toys by Gangals</h1>
 
     <h2> these are a list of toys </h2>
-    <ol> 
+    <ol>
       <li>hotwheels </li>
       <li>gravity maze</li>
       <li>Train of thought</li>
     </ol>
     <p>These are toys I want to sell</p>
 
-    <!-- The toy boxes. Each box has a name on top and a picture you can click. -->
-    <div class="toy-boxes">
+    <!-- The toy boxes. This starts EMPTY. The JavaScript below fills it
+         with one box for every toy in toys.js -->
+    <div class="toy-boxes" id="toy-boxes"></div>
 
-      <div class="toy-box">
-        <h3>hotwheels</h3>
-        <a href="hotwheels.html">
-          <div class="picture">Picture of hotwheels goes here</div>
-        </a>
-      </div>
+    <!-- Load the toy list -->
+    <script src="toys.js"></script>
 
-      <div class="toy-box">
-        <h3>gravity maze</h3>
-        <a href="gravity-maze.html">
-          <div class="picture">Picture of gravity maze goes here</div>
-        </a>
-      </div>
+    <!-- The recipe that builds the boxes -->
+    <script>
+      // Find the empty box holder on the page
+      const holder = document.getElementById("toy-boxes");
 
-      <div class="toy-box">
-        <h3>train of thought</h3>
-        <a href="train-of-thought.html">
-          <div class="picture">Picture of train of thought goes here</div>
-        </a>
-      </div>
+      // Go through the toy list, one toy at a time
+      for (const toy of toys) {
 
-    </div>
+        // Skip reserved toys, so they don't show on the home page
+        if (toy.reserved) {
+          continue;
+        }
+
+        // Make a box:  <div class="toy-box">
+        const box = document.createElement("div");
+        box.className = "toy-box";
+
+        // Put the toy's name on top:  <h3>name</h3>
+        const title = document.createElement("h3");
+        title.textContent = toy.name;
+        box.appendChild(title);
+
+        // Make a link to the toy page:  <a href="toy.html?toy=name">
+        const link = document.createElement("a");
+        link.href = "toy.html?toy=" + encodeURIComponent(toy.name);
+
+        // Inside the link, the picture (or a placeholder if there's no photo yet)
+        const picture = document.createElement("div");
+        picture.className = "picture";
+        if (toy.picture) {
+          const img = document.createElement("img");
+          img.src = toy.picture;
+          img.alt = toy.name;
+          picture.appendChild(img);
+        } else {
+          picture.textContent = "Picture of " + toy.name + " goes here";
+        }
+        link.appendChild(picture);
+        box.appendChild(link);
+
+        // Put the finished box on the page
+        holder.appendChild(box);
+      }
+    </script>
   </body>
 </html>

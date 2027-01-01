@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Cool toys by Gangals</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- How the page LOOKS lives in style.css, shared by every page -->
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- ONE page for EVERY toy!
+         The web address says which toy to show, like:
+         toy.html?toy=hotwheels
+         The JavaScript at the bottom fills in the blanks below. -->
+
+    <!-- The top bar: the home button -->
+    <div class="top-bar">
+      <a href="index.html" class="home-button" title="Go back home">&#127968;</a>
+    </div>
+
+    <h1 id="toy-name"></h1>
+
+    <div class="toy-page">
+
+      <!-- Left half: the big picture, and the Enquire form under it (coming soon) -->
+      <div class="left-side">
+        <div class="big-picture" id="toy-picture"></div>
+        <p>Enquire form coming soon</p>
+      </div>
+
+      <!-- Middle quarter -->
+      <div class="description">
+        <h2>Description</h2>
+        <p id="toy-description"></p>
+        <p id="toy-website"></p>
+      </div>
+
+      <!-- Right quarter -->
+      <div class="reviews">
+        <h2>Reviews</h2>
+        <p id="toy-reviews"></p>
+      </div>
+
+    </div>
+
+    <!-- Load the toy list -->
+    <script src="toys.js"></script>
+
+    <!-- The recipe that fills in the blanks -->
+    <script>
+      // Read the toy's name from the web address (the part after ?toy=)
+      const wantedName = new URLSearchParams(window.location.search).get("toy");
+
+      // Look through the list for a toy with that name
+      const toy = toys.find(t => t.name === wantedName);
+
+      if (!toy) {
+        // No toy with that name in the list
+        document.getElementById("toy-name").textContent = "Oops! We can't find that toy.";
+      } else {
+        // Fill in the name, on the page and on the browser tab
+        document.getElementById("toy-name").textContent = toy.name;
+        document.title = toy.name + " - Cool toys by Gangals";
+
+        // Fill in the picture (or a placeholder if there's no photo yet)
+        const pictureBox = document.getElementById("toy-picture");
+        if (toy.picture) {
+          const img = document.createElement("img");
+          img.src = toy.picture;
+          img.alt = toy.name;
+          pictureBox.appendChild(img);
+        } else {
+          pictureBox.textContent = "Big picture of " + toy.name + " goes here";
+        }
+
+        // Fill in the description and reviews
+        document.getElementById("toy-description").textContent = toy.description;
+        document.getElementById("toy-reviews").textContent = toy.reviews;
+
+        // At the end of the description: the link to the toy maker's website
+        if (toy.website) {
+          const link = document.createElement("a");
+          link.href = toy.website;
+          link.target = "_blank";
+          link.textContent = "See what the original toy looks like";
+          document.getElementById("toy-website").appendChild(link);
+        }
+      }
+    </script>
+  </body>
+</html>
