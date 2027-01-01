@@ -4,7 +4,41 @@
    changes the whole website!
    =============================================== */
 
+/* ---------- Our colours ---------- */
+/* Change a colour here and it changes EVERYWHERE it's used! */
+:root {
+  --red: #740001;     /* Gryffindor red */
+  --gold: #D3A625;    /* Gryffindor gold */
+  --cream: #FFF8E7;   /* the page background */
+}
+
+/* The whole page gets the cream background */
+body {
+  background-color: var(--cream);
+}
+
+/* Headings are red */
+h1, h2, h3 {
+  color: var(--red);
+}
+
+/* Prices are red too (gold is too light to read on cream) */
+.price {
+  color: var(--red);
+  font-weight: bold;
+}
+
 /* ---------- Home page ---------- */
+
+/* The big banner at the top, like the flyer */
+.banner {
+  background-color: var(--red);
+  color: var(--gold);
+  border: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
 
 /* Put the boxes side by side, and wrap to a new row if there's no room */
 .toy-boxes {
@@ -13,9 +47,9 @@
   gap: 16px;
 }
 
-/* Each toy box gets a simple border */
+/* Each toy box gets a gold border */
 .toy-box {
-  border: 2px solid black;
+  border: 3px solid var(--gold);
   padding: 12px;
   width: 220px;
 }
