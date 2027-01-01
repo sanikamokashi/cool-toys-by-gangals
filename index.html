@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <!-- Tells the browser which letters and emojis we use, so they show correctly -->
+    <meta charset="utf-8">
     <!-- The title shows up on the browser tab -->
     <title>Cool toys by Gangals</title>
      <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,11 +14,6 @@
     <h1>Cool toys by Gangals</h1>
 
     <h2> these are a list of toys </h2>
-    <ol>
-      <li>hotwheels </li>
-      <li>gravity maze</li>
-      <li>Train of thought</li>
-    </ol>
     <p>These are toys I want to sell</p>
 
     <!-- The toy boxes. This starts EMPTY. The JavaScript below fills it
@@ -48,16 +45,24 @@
         title.textContent = toy.name;
         box.appendChild(title);
 
+        // Under the name, the price (only if we've typed one in toys.js)
+        if (toy.price) {
+          const price = document.createElement("p");
+          price.className = "price";
+          price.textContent = toy.price;
+          box.appendChild(price);
+        }
+
         // Make a link to the toy page:  <a href="toy.html?toy=name">
         const link = document.createElement("a");
         link.href = "toy.html?toy=" + encodeURIComponent(toy.name);
 
-        // Inside the link, the picture (or a placeholder if there's no photo yet)
+        // Inside the link, the FIRST picture (or a placeholder if there's no photo yet)
         const picture = document.createElement("div");
         picture.className = "picture";
-        if (toy.picture) {
+        if (toy.pictures.length > 0) {
           const img = document.createElement("img");
-          img.src = toy.picture;
+          img.src = toy.pictures[0];
           img.alt = toy.name;
           picture.appendChild(img);
         } else {

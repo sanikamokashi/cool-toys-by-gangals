@@ -10,9 +10,14 @@
 //
 // What each line means:
 //   name        - the toy's name (it shows on the box and the toy page)
-//   picture     - the photo's file name, like "images/hotwheels.jpg"
-//                 (leave it "" for now and a placeholder box will show)
-//   price       - how much it costs (we'll decide where it shows later)
+//   pictures    - the photos, inside [ ] with commas between them.
+//                 The FIRST photo shows on the home page box.
+//                 All of them show in the carousel on the toy page.
+//                 Leave it [] for now and a placeholder box will show.
+//   video       - a short video, like "images/hotwheels.mp4"
+//                 ("" = no video). It shows at the end of the carousel.
+//   price       - how much it costs, exactly how you want it to show,
+//                 like "$5" or "$1 each" ("" = no price shown yet)
 //   description - words about the toy
 //   reviews     - what people think of the toy
 //   website     - the toy maker's web page ("" if there isn't one)
@@ -21,7 +26,13 @@
 const toys = [
   {
     name: "hotwheels",
-    picture: "",
+    pictures: [
+      "images/hotwheels-1.jpg",
+      "images/hotwheels-2.jpg",
+      "images/hotwheels-3.jpg",
+      "images/hotwheels-4.jpg"
+    ],
+    video: "",
     price: "",
     description: "Description coming soon",
     reviews: "Reviews coming soon",
@@ -30,7 +41,16 @@ const toys = [
   },
   {
     name: "gravity maze",
-    picture: "",
+    pictures: [
+      "images/gravity-maze-1.jpg",
+      "images/gravity-maze-2.jpg",
+      "images/gravity-maze-3.jpg",
+      "images/gravity-maze-4.jpg",
+      "images/gravity-maze-5.jpg",
+      "images/gravity-maze-6.jpg",
+      "images/gravity-maze-7.jpg"
+    ],
+    video: "images/gravity-maze.mp4",
     price: "",
     description: "Description coming soon",
     reviews: "Reviews coming soon",
@@ -39,7 +59,14 @@ const toys = [
   },
   {
     name: "train of thought",
-    picture: "",
+    pictures: [
+      "images/train-of-thought-1.jpg",
+      "images/train-of-thought-2.jpg",
+      "images/train-of-thought-3.jpg",
+      "images/train-of-thought-4.jpg",
+      "images/train-of-thought-5.jpg"
+    ],
+    video: "",
     price: "",
     description: "Description coming soon",
     reviews: "Reviews coming soon",

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <!-- Tells the browser which letters and emojis we use, so they show correctly -->
+    <meta charset="utf-8">
     <title>Cool toys by Gangals</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- How the page LOOKS lives in style.css, shared by every page -->
@@ -18,12 +20,19 @@
     </div>
 
     <h1 id="toy-name"></h1>
+    <p class="price" id="toy-price"></p>
 
     <div class="toy-page">
 
       <!-- Left half: the big picture, and the Enquire form under it (coming soon) -->
       <div class="left-side">
+        <!-- The carousel: one photo at a time, with arrows to go back and forward -->
         <div class="big-picture" id="toy-picture"></div>
+        <div class="carousel-controls" id="carousel-controls">
+          <button id="previous" title="Previous photo">&#9664;</button>
+          <span id="counter"></span>
+          <button id="next" title="Next photo">&#9654;</button>
+        </div>
         <p>Enquire form coming soon</p>
       </div>
 
@@ -61,15 +70,62 @@
         document.getElementById("toy-name").textContent = toy.name;
         document.title = toy.name + " - Cool toys by Gangals";
 
-        // Fill in the picture (or a placeholder if there's no photo yet)
+        // Fill in the price (it stays empty if we haven't typed one in toys.js)
+        document.getElementById("toy-price").textContent = toy.price;
+
+        // ---------- The carousel ----------
+        // Make a list of everything to show: all the photos, then the video (if there is one)
+        const slides = toy.pictures.slice();
+        if (toy.video) {
+          slides.push(toy.video);
+        }
+
         const pictureBox = document.getElementById("toy-picture");
-        if (toy.picture) {
-          const img = document.createElement("img");
-          img.src = toy.picture;
-          img.alt = toy.name;
-          pictureBox.appendChild(img);
-        } else {
+        const counter = document.getElementById("counter");
+        let current = 0;   // which slide we're on (computers start counting at 0!)
+
+        // Show the slide number "current"
+        function showSlide() {
+          pictureBox.textContent = "";           // empty the box
+          const file = slides[current];
+
+          if (file.endsWith(".mp4")) {
+            // It's a video: show it with play/pause buttons
+            const video = document.createElement("video");
+            video.src = file;
+            video.controls = true;
+            video.playsInline = true;
+            pictureBox.appendChild(video);
+          } else {
+            // It's a photo
+            const img = document.createElement("img");
+            img.src = file;
+            img.alt = toy.name + " photo " + (current + 1);
+            pictureBox.appendChild(img);
+          }
+
+          // Show "2 / 5" so people know where they are
+          counter.textContent = (current + 1) + " / " + slides.length;
+        }
+
+        if (slides.length === 0) {
+          // No photos yet: show the placeholder and hide the arrows
           pictureBox.textContent = "Big picture of " + toy.name + " goes here";
+          document.getElementById("carousel-controls").style.display = "none";
+        } else {
+          showSlide();
+
+          // The ▶ arrow: go forward, and back to the start after the last one
+          document.getElementById("next").onclick = function () {
+            current = (current + 1) % slides.length;
+            showSlide();
+          };
+
+          // The ◀ arrow: go back, and jump to the end from the first one
+          document.getElementById("previous").onclick = function () {
+            current = (current - 1 + slides.length) % slides.length;
+            showSlide();
+          };
         }
 
         // Fill in the description and reviews
