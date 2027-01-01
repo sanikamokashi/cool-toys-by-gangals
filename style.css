@@ -12,6 +12,70 @@
   --cream: #FFF8E7;   /* the page background */
 }
 
+/* Option B of our A/B test: every red turns "hair black" */
+.black-theme {
+  --red: #221C1A;     /* hair black */
+}
+
+/* Option C: the new palette from the colour generator */
+:root {
+  --green: #415E16;
+  --yellow: #DAB716;
+  --orange: #EE6F36;
+  --bright-red: #E5492D;
+}
+
+/* Headings are green */
+.palette-c h1,
+.palette-c h2,
+.palette-c h3 {
+  color: var(--green);
+}
+
+/* Prices are bright red */
+.palette-c .price {
+  color: var(--bright-red);
+}
+
+/* The banner: cream letters... */
+.palette-c .banner {
+  color: var(--cream);
+}
+
+/* ...on a bright red wavy shape with a green outline */
+.palette-c .banner-shape path {
+  fill: var(--bright-red);
+  stroke: var(--green);
+}
+
+/* A coloured stripe on top of each toy box: yellow... */
+.palette-c .toy-box {
+  border-top: 5px solid var(--yellow);
+}
+
+/* ...the 2nd, 5th, 8th... box gets orange... */
+.palette-c .toy-box:nth-child(3n+2) {
+  border-top-color: var(--orange);
+}
+
+/* ...and the 3rd, 6th, 9th... box gets green. They take turns! */
+.palette-c .toy-box:nth-child(3n) {
+  border-top-color: var(--green);
+}
+
+/* The colour switch button in the bottom corner */
+.color-switch {
+  position: fixed;    /* stays put, even when you scroll */
+  bottom: 12px;
+  right: 12px;
+  padding: 10px 14px;
+  font-size: 16px;
+  background-color: var(--gold);
+  color: var(--red);
+  border: 2px solid var(--red);
+  border-radius: 12px;
+}
+
 /* The whole page gets the cream background */
 body {
   background-color: var(--cream);
@@ -32,12 +96,54 @@ h1, h2, h3 {
 
 /* The big banner at the top, like the flyer */
 .banner {
-  background-color: var(--red);
   color: var(--gold);
-  border: 4px solid var(--gold);
-  border-radius: 12px;
-  padding: 16px;
+  padding: 28px 16px;         /* extra room at the top and bottom for the waves */
   text-align: center;
+  font-family: "Fredoka", sans-serif;   /* the fun font */
+  position: relative;         /* so the wavy shape can sit exactly behind it */
+  isolation: isolate;         /* keeps the wavy shape behind the letters */
+}
+
+/* The wavy shape: stretched to fill the whole banner, behind the letters */
+.banner-shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;                /* -1 = go to the back */
+}
+
+/* The colours of the wavy shape: red inside, gold outline */
+.banner-shape path {
+  fill: var(--red);
+  stroke: var(--gold);
+  stroke-width: 4px;
+}
+
+/* Each letter in the banner bounces up and down */
+.banner span {
+  display: inline-block;      /* lets a letter move by itself */
+  animation: bounce 0.8s ease-in-out infinite alternate;
+}
+
+/* Every 2nd letter starts at the other end, so they take turns */
+.banner span:nth-child(even) {
+  animation-delay: -0.8s;
+}
+
+/* The bounce: from 6px up to 6px down */
+@keyframes bounce {
+  from { transform: translateY(-6px); }
+  to   { transform: translateY(6px); }
+}
+
+/* Some people get dizzy from moving things, and can turn motion off.
+   For them, the letters stay still. */
+@media (prefers-reduced-motion: reduce) {
+  .banner span {
+    animation: none;
+  }
 }
 
 /* Put the boxes side by side, and wrap to a new row if there's no room */
@@ -49,14 +155,28 @@ h1, h2, h3 {
 
 /* Each toy box gets a gold border */
 .toy-box {
-  border: 3px solid var(--gold);
+  border: none;
+  background-color: white;
   padding: 12px;
   width: 220px;
+  border-radius: 12px;
+}
+
+/* The toy's name: BIG, so you see it after the photo */
+.toy-box h3 {
+  font-size: 22px;
+  margin: 8px 0 4px;
+}
+
+/* The price: smaller, you see it last */
+.toy-box .price {
+  font-size: 14px;
+  margin: 0;
 }
 
 /* The placeholder where the photo will go later */
 .picture {
-  border: 2px dashed black;
+  border: none;
   height: 160px;
   display: flex;
   align-items: center;
@@ -100,7 +220,7 @@ h1, h2, h3 {
 }
 
 .big-picture {
-  border: 2px dashed black;
+  border: none;
   height: 400px;
   display: flex;
   align-items: center;

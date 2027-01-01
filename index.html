@@ -8,12 +8,30 @@
      <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- How the page LOOKS lives in style.css, shared by every page -->
     <link rel="stylesheet" href="style.css">
+    <!-- Borrow the fun "Fredoka" font from Google Fonts (600 = the thick version) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
   </head>
   <body>
     <!-- Everything inside <body> shows up on the page -->
-    <h1 class="banner">Cool toys by Gangals</h1>
+    <!-- The banner. Every letter is in its own <span> so it can bounce by itself! -->
+    <h1 class="banner" aria-label="Cool toys by Gangals">
+      <span>C</span><span>o</span><span>o</span><span>l</span>
+      <span>t</span><span>o</span><span>y</span><span>s</span>
+      <span>b</span><span>y</span>
+      <span>G</span><span>a</span><span>n</span><span>g</span><span>a</span><span>l</span><span>s</span>
 
-    <h2> these are a list of toys </h2>
+      <!-- The wavy shape behind the letters. It's a drawing (an SVG)!
+           M = move the pen, Q = draw a curve, T = another curve the same way,
+           V = draw straight down, Z = close the shape.
+           Its colours are in style.css, in .banner-shape -->
+      <svg class="banner-shape" viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke"
+              d="M4,20 Q29,4 54,20 T104,20 T154,20 T204,20 T254,20 T304,20 T354,20 T404,20 T454,20 T504,20 T554,20 T596,20
+                 V110 Q571,126 546,110 T496,110 T446,110 T396,110 T346,110 T296,110 T246,110 T196,110 T146,110 T96,110 T46,110 T4,110 Z"/>
+      </svg>
+    </h1>
+
+    <h2> Toys for Sale!</h2>
     <p>These are toys I want to sell</p>
 
     <!-- The toy boxes. This starts EMPTY. The JavaScript below fills it
@@ -40,20 +58,7 @@
         const box = document.createElement("div");
         box.className = "toy-box";
 
-        // Put the toy's name on top:  <h3>name</h3>
-        const title = document.createElement("h3");
-        title.textContent = toy.name;
-        box.appendChild(title);
-
-        // Under the name, the price (only if we've typed one in toys.js)
-        if (toy.price) {
-          const price = document.createElement("p");
-          price.className = "price";
-          price.textContent = toy.price;
-          box.appendChild(price);
-        }
-
-        // Make a link to the toy page:  <a href="toy.html?toy=name">
+         // Make a link to the toy page:  <a href="toy.html?toy=name">
         const link = document.createElement("a");
         link.href = "toy.html?toy=" + encodeURIComponent(toy.name);
 
@@ -70,10 +75,27 @@
         }
         link.appendChild(picture);
         box.appendChild(link);
+        
+        // Put the toy's name on top:  <h3>name</h3>
+        const title = document.createElement("h3");
+        title.textContent = toy.name;
+        box.appendChild(title);
+
+        // Under the name, the price (only if we've typed one in toys.js)
+        if (toy.price) {
+          const price = document.createElement("p");
+          price.className = "price";
+          price.textContent = toy.price;
+          box.appendChild(price);
+        }
+
+       
 
         // Put the finished box on the page
         holder.appendChild(box);
       }
     </script>
+    <!-- The red / black colour switch (our A/B test). Delete this line when you have decided! -->
+    <script src="color-switch.js"></script>
   </body>
 </html>
